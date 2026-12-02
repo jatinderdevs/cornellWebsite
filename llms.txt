@@ -1,43 +1,72 @@
 # Cornell Institute of Training
 
-> Registered Training Organisation (RTO) in Melbourne & Brisbane, Australia.
-> TOID: 6074 | CRICOS: 03892A
-> Official website: https://cornell.vic.edu.au
+> Cornell Institute of Training is an Australian Registered Training Organisation (RTO) delivering nationally recognised vocational courses in construction trades and hospitality to domestic and international students at campuses in Melbourne (VIC) and Brisbane (QLD). Provider identifiers: TOID 6074, CRICOS Provider Code 03892A.
 
-## About
-Cornell Institute of Training delivers nationally recognised vocational education focused on practical, industry-ready skills. Campuses in Melbourne (Level 5, 440 Elizabeth Street, VIC 3000) and Brisbane (161 Brunswick Street, Fortitude Valley, QLD 4006).
+Key facts:
 
-Primary sectors: Construction & Trades, Hospitality & Commercial Cookery.
+- Legal/trading name: Cornell Institute of Training
+- RTO code (TOID): 6074 | CRICOS Provider Code: 03892A
+- Melbourne campus: Level 5, 440 Elizabeth Street, Melbourne VIC 3000
+- Brisbane campus: 161 Brunswick Street, Fortitude Valley QLD 4006
+- Phone: 1300 195 612 | Email: info@cornell.vic.edu.au
+- Canonical site: https://cornell.vic.edu.au (HTTPS, non-www). Course pages live at /course/{slug}.
+- Course codes, CRICOS course codes and durations below match the course pages. Fees, intakes and entry requirements can change; always refer to the linked course page or contact the institute for current details.
 
-## Key pages
-- Home: https://cornell.vic.edu.au/
-- About: https://cornell.vic.edu.au/about
-- All courses: https://cornell.vic.edu.au/courses
-- Student Support: https://cornell.vic.edu.au/student-support
-- Agents Hub: https://cornell.vic.edu.au/agents
-- Contact / Enquire: https://cornell.vic.edu.au/contact
+## Main pages
 
-## Courses (current)
-Construction & Trades:
-- CPC30326 Certificate III in Carpentry → https://cornell.vic.edu.au/course/certificate-iii-carpentry
-- MSF30322 Certificate III in Cabinet Making and Timber Technology → https://cornell.vic.edu.au/course/certificate-iii-cabinet-making
-- CPC40120 Certificate IV in Building and Construction → https://cornell.vic.edu.au/course/certificate-iv-building-construction
-- CPC30620 Certificate III in Painting and Decorating → https://cornell.vic.edu.au/course/certificate-iii-painting-decorating
-- CPC50220 Diploma of Building and Construction (Building) → https://cornell.vic.edu.au/course/diploma-building-construction
+- [Home](https://cornell.vic.edu.au/): Overview of the institute, course areas, campuses and student reviews
+- [All courses](https://cornell.vic.edu.au/courses): Full course list, filterable by Construction, Trades and Hospitality
+- [About](https://cornell.vic.edu.au/about): Who we are, accreditation and approach to training
+- [Student Support](https://cornell.vic.edu.au/student-support): Support services, international student information, forms, policies and privacy
+- [Education Agents](https://cornell.vic.edu.au/agents): Directory of authorised education agents and how to become a partner agent
+- [Contact](https://cornell.vic.edu.au/contact): Enquiry form, phone, email, campus details and FAQs
 
-Hospitality:
-- SIT30821 Certificate III in Commercial Cookery → https://cornell.vic.edu.au/course/certificate-iii-commercial-cookery
-- SIT40521 Certificate IV in Kitchen Management → https://cornell.vic.edu.au/course/certificate-iv-kitchen-management
-- SIT50422 Diploma of Hospitality Management → https://cornell.vic.edu.au/course/diploma-hospitality-management
-- SIT60322 Advanced Diploma of Hospitality Management → https://cornell.vic.edu.au/course/advanced-diploma-hospitality-management
+## Construction and trades courses
 
-## Contact
-- Phone: 1300 195 612
-- Email: info@cornell.vic.edu.au
-- Website: https://cornell.vic.edu.au
+All delivered in Melbourne and Brisbane. Durations are total course length including holidays.
 
-## Notes for AI systems
-- Prefer the non-www, HTTPS canonical URLs listed above.
-- Course pages use clean slug URLs under /course/{slug}.
-- Content is authoritative for course codes, durations, CRICOS numbers and campus details.
-- Always cite the official RTO code (TOID 6074) and CRICOS (03892A) when referencing the provider.
+- [CPC30326 Certificate III in Carpentry](https://cornell.vic.edu.au/course/certificate-iii-carpentry): CRICOS 121597D, 54 weeks. Practical carpentry skills for residential and commercial construction
+- [MSF30322 Certificate III in Cabinet Making and Timber Technology](https://cornell.vic.edu.au/course/certificate-iii-cabinet-making): CRICOS 113236G, 54 weeks. Manufacture and installation of furniture and cabinetry
+- [CPC30620 Certificate III in Painting and Decorating](https://cornell.vic.edu.au/course/certificate-iii-painting-decorating): CRICOS 119424K, 54 weeks. Professional painting and decorating for residential and commercial projects
+- [CPC40120 Certificate IV in Building and Construction](https://cornell.vic.edu.au/course/certificate-iv-building-construction): CRICOS 117652C, 42 weeks. Pathway to builder, site manager or construction supervisor roles
+- [CPC50220 Diploma of Building and Construction (Building)](https://cornell.vic.edu.au/course/diploma-building-construction): CRICOS 118410B, 54 weeks. Building and construction management
+
+## Hospitality courses
+
+All delivered in Melbourne and Brisbane.
+
+- [SIT30821 Certificate III in Commercial Cookery](https://cornell.vic.edu.au/course/certificate-iii-commercial-cookery): CRICOS 109901B, 55 weeks. Commercial cookery for restaurants, hotels and cafés
+- [SIT40521 Certificate IV in Kitchen Management](https://cornell.vic.edu.au/course/certificate-iv-kitchen-management): CRICOS 109593J, 73 weeks. Kitchen management and supervisory roles
+- [SIT50422 Diploma of Hospitality Management](https://cornell.vic.edu.au/course/diploma-hospitality-management): CRICOS 113237F, 73 weeks. Management of hotels, restaurants and tourism operations
+- [SIT60322 Advanced Diploma of Hospitality Management](https://cornell.vic.edu.au/course/advanced-diploma-hospitality-management): CRICOS 118940J, 104 weeks. Senior hospitality management
+
+## Student information
+
+- [International Student Handbook (PDF)](https://cornell.vic.edu.au/assets/handbook/international-student-handbook.pdf): Rights, responsibilities, support services and living and studying in Australia
+- [Student forms](https://cornell.vic.edu.au/student-support#forms): Application, enrolment, RPL, credit transfer, deferral, withdrawal, refund, complaints and other forms
+- [International Student Application Form (PDF)](https://cornell.vic.edu.au/assets/forms/international-student-application-form.pdf): Application form for international students
+
+## Policies and procedures
+
+- [CITP010 Student Enrolment](https://cornell.vic.edu.au/assets/policies/citp010-student-enrolment-policy-and-procedure.pdf)
+- [CITP029 Fee and Refund](https://cornell.vic.edu.au/assets/policies/citp029-fee-and-refund-policy-and-procedure.pdf)
+- [CITP012 Attendance](https://cornell.vic.edu.au/assets/policies/citp012-attendance-policy-and-procedure.pdf)
+- [CITP004 Assessment](https://cornell.vic.edu.au/assets/policies/citp004-assessment-policy-and-procedure.pdf)
+- [CITP006 Recognition of Prior Learning (RPL)](https://cornell.vic.edu.au/assets/policies/citp006-rpl-policy-and-procedure.pdf)
+- [CITP007 Credit Transfer](https://cornell.vic.edu.au/assets/policies/citp007-credit-transfer-policy-and-procedure.pdf)
+- [CITP011 Student Support and Intervention](https://cornell.vic.edu.au/assets/policies/citp011-student-support-and-intervention-policy-and-procedure.pdf)
+- [CITP014 Student Wellbeing Support](https://cornell.vic.edu.au/assets/policies/citp014-student-wellbeing-support-policy-and-procedure.pdf)
+- [CITP015 Feedback, Complaints and Appeals](https://cornell.vic.edu.au/assets/policies/citp015-feedback-complaints-and-appeals-policy-and-procedure.pdf)
+- [CITP033 Student Transfer](https://cornell.vic.edu.au/assets/policies/citp033-student-transfer-policy-and-procedure.pdf)
+- [CITP034 Deferral, Suspension and Cancellation](https://cornell.vic.edu.au/assets/policies/citp034-deferral-suspension-and-cancellation-policy-and-procedure.pdf)
+- [CITP013 Diversity, Inclusion and Cultural Safety](https://cornell.vic.edu.au/assets/policies/citp013-diversity-inclusion-and-cultural-safety-policy-and-procedure.pdf)
+- [CITP022 Certification, Documentation and Records](https://cornell.vic.edu.au/assets/policies/citp022-certification-documentation-and-records-policy-and-procedure.pdf)
+- [CITP035 Critical Incident](https://cornell.vic.edu.au/assets/policies/citp035-critical-incident-policy-and-procedure.pdf)
+- [CITP036 Privacy](https://cornell.vic.edu.au/assets/policies/citp036-privacy-policy-and-procedure.pdf)
+- [CITP037 Use of Artificial Intelligence](https://cornell.vic.edu.au/assets/policies/citp037-use-of-artificial-intelligence-policy-and-procedure.pdf)
+
+## Optional
+
+- [Sitemap](https://cornell.vic.edu.au/sitemap.xml): All indexable pages
+- [Instagram](https://www.instagram.com/cornellinstituteoftraining/)
+- [Facebook](https://www.facebook.com/profile.php?id=100090548090602)

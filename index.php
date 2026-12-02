@@ -48,7 +48,6 @@ foreach ($courses as $key => $course) {
     <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/sections/blog.css" />
     <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/sections/reviews.css">
     <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/sections/campuses.css" />
-    <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/sections/cta.css" />
 
 
 </head>
@@ -358,7 +357,7 @@ foreach ($courses as $key => $course) {
                         Book a campus tour in Melbourne or Brisbane and meet our team.
                     </p>
                     <a href="<?= BASE_PATH ?>/contact" class="btn-pill btn-pill-accent">
-                        Book a tour
+                        Contact now
                         <span class="btn-icon" aria-hidden="true">→</span>
                     </a>
                 </div>

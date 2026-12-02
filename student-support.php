@@ -161,10 +161,11 @@ $seo = [
             </div>
 
             <div class="ss-resources-grid">
-                <a href="#policies" class="ss-resource-card">
+                <a href="<?= BASE_PATH ?>/assets/handbook/international-student-handbook.pdf" target="_blank"
+                    rel="noopener" class="ss-resource-card">
                     <h3>Student Handbook</h3>
                     <p>Your primary guide to rights, responsibilities, support services and campus life.</p>
-                    <span class="ss-resource-action">View details →</span>
+                    <span class="ss-resource-action">Download PDF →</span>
                 </a>
 
                 <a href="#policies" class="ss-resource-card">
@@ -173,7 +174,8 @@ $seo = [
                     <span class="ss-resource-action">Browse policies →</span>
                 </a>
 
-                <a href="#policies" class="ss-resource-card">
+                <a href="<?= BASE_PATH ?>/assets/policies/citp029-fee-and-refund-policy-and-procedure.pdf"
+                    target="_blank" rel="noopener" class="ss-resource-card">
                     <h3>Fees &amp; Refunds</h3>
                     <p>Clear information about fees, payment schedules and the refund policy.</p>
                     <span class="ss-resource-action">View policy →</span>
@@ -295,69 +297,39 @@ $seo = [
                 <p>Transparent policies that protect your rights and outline how we support your learning journey.</p>
             </div>
 
+            <?php
+            // Policies: PDFs live in assets/policies/ (file => [title, summary]).
+            // To add a policy: drop the PDF in assets/policies/ and add one line below.
+            $policies = [
+                'citp010-student-enrolment-policy-and-procedure.pdf'                       => ['Student Enrolment', 'Enrolment processes, entry requirements and related procedures.'],
+                'citp029-fee-and-refund-policy-and-procedure.pdf'                          => ['Fee &amp; Refund', 'Fees, payment schedules, refunds and withdrawal procedures.'],
+                'citp012-attendance-policy-and-procedure.pdf'                              => ['Attendance', 'Attendance requirements and monitoring for all students.'],
+                'citp004-assessment-policy-and-procedure.pdf'                              => ['Assessment', 'How assessments are conducted, submitted, marked and re-attempted.'],
+                'citp006-rpl-policy-and-procedure.pdf'                                     => ['Recognition of Prior Learning (RPL)', 'RPL processes and evidence requirements.'],
+                'citp007-credit-transfer-policy-and-procedure.pdf'                         => ['Credit Transfer', 'Getting credit for units already completed with another RTO.'],
+                'citp011-student-support-and-intervention-policy-and-procedure.pdf'        => ['Student Support &amp; Intervention', 'Support strategies and intervention when academic progress is at risk.'],
+                'citp014-student-wellbeing-support-policy-and-procedure.pdf'               => ['Student Wellbeing Support', 'How we support student wellbeing and provide appropriate assistance.'],
+                'citp015-feedback-complaints-and-appeals-policy-and-procedure.pdf'         => ['Feedback, Complaints &amp; Appeals', 'How to provide feedback or lodge a formal complaint or appeal.'],
+                'citp033-student-transfer-policy-and-procedure.pdf'                        => ['Student Transfer', 'Requests to transfer to or from another provider.'],
+                'citp034-deferral-suspension-and-cancellation-policy-and-procedure.pdf'    => ['Deferral, Suspension &amp; Cancellation', 'When and how enrolments can be deferred, suspended or cancelled.'],
+                'citp013-diversity-inclusion-and-cultural-safety-policy-and-procedure.pdf' => ['Diversity, Inclusion &amp; Cultural Safety', 'Our commitment to an inclusive and culturally safe learning environment.'],
+                'citp022-certification-documentation-and-records-policy-and-procedure.pdf' => ['Certification, Documentation &amp; Records', 'Issuing qualifications and managing student records.'],
+                'citp035-critical-incident-policy-and-procedure.pdf'                       => ['Critical Incident', 'How we respond to and support students through critical incidents.'],
+                'citp036-privacy-policy-and-procedure.pdf'                                 => ['Privacy', 'How we collect, use, store and protect your personal information.'],
+                'citp037-use-of-artificial-intelligence-policy-and-procedure.pdf'          => ['Use of Artificial Intelligence', 'Acceptable use of AI tools in learning and assessment.'],
+            ];
+            ?>
             <div class="ss-policies-grid">
-                <a href="<?= BASE_PATH ?>/forms/policy/CITP014-Student-wellbeing-support.pdf" target="_blank"
-                    rel="noopener" class="ss-policy-card">
-                    <h3>Student Wellbeing Support</h3>
-                    <p>How we support student wellbeing and provide appropriate assistance.</p>
-                    <span class="ss-policy-link">View PDF →</span>
-                </a>
-
-                <a href="<?= BASE_PATH ?>/forms/policy/CITP011-Student-support-and-intervention.pdf" target="_blank"
-                    rel="noopener" class="ss-policy-card">
-                    <h3>Student Support &amp; Intervention</h3>
-                    <p>Support strategies and intervention when academic progress is at risk.</p>
-                    <span class="ss-policy-link">View PDF →</span>
-                </a>
-
-                <a href="<?= BASE_PATH ?>/forms/policy/CITP015-Feedback-complaints-and-Appeals.pdf" target="_blank"
-                    rel="noopener" class="ss-policy-card">
-                    <h3>Feedback, Complaints &amp; Appeals</h3>
-                    <p>How to provide feedback or lodge a formal complaint or appeal.</p>
-                    <span class="ss-policy-link">View PDF →</span>
-                </a>
-
-                <a href="<?= BASE_PATH ?>/forms/policy/CITP020-Fee-and-Refund.pdf" target="_blank" rel="noopener"
+                <?php foreach ($policies as $file => [$title, $summary]):
+                    $policyCode = preg_match('/^(citp\d+)-/', $file, $m) ? strtoupper($m[1]) . ' &middot; ' : ''; ?>
+                <a href="<?= BASE_PATH ?>/assets/policies/<?= $file ?>" target="_blank" rel="noopener"
                     class="ss-policy-card">
-                    <h3>Fee &amp; Refund Policy</h3>
-                    <p>Fees, payment schedules, refunds and withdrawal procedures.</p>
-                    <span class="ss-policy-link">View PDF →</span>
+                    <h3><?= $title ?></h3>
+                    <p><?= $summary ?></p>
+                    <span class="ss-policy-link"><?= $policyCode ?>View PDF →</span>
+                    <span class="sr-only">(PDF, opens in a new tab)</span>
                 </a>
-
-                <a href="<?= BASE_PATH ?>/forms/policy/CITP010-Student-Enrolment.pdf" target="_blank" rel="noopener"
-                    class="ss-policy-card">
-                    <h3>Student Enrolment Policy</h3>
-                    <p>Enrolment processes, entry requirements and related procedures.</p>
-                    <span class="ss-policy-link">View PDF →</span>
-                </a>
-
-                <a href="<?= BASE_PATH ?>/forms/policy/CITP012-Attendance.pdf" target="_blank" rel="noopener"
-                    class="ss-policy-card">
-                    <h3>Attendance Policy</h3>
-                    <p>Attendance requirements and monitoring for all students.</p>
-                    <span class="ss-policy-link">View PDF →</span>
-                </a>
-
-                <a href="<?= BASE_PATH ?>/forms/policy/CITP006-RPL-Policy.pdf" target="_blank" rel="noopener"
-                    class="ss-policy-card">
-                    <h3>RPL Policy</h3>
-                    <p>Recognition of Prior Learning processes and evidence requirements.</p>
-                    <span class="ss-policy-link">View PDF →</span>
-                </a>
-
-                <a href="<?= BASE_PATH ?>/forms/policy/CITP009-Student-information.pdf" target="_blank" rel="noopener"
-                    class="ss-policy-card">
-                    <h3>Student Information Policy</h3>
-                    <p>How we provide clear, accurate and timely information to students.</p>
-                    <span class="ss-policy-link">View PDF →</span>
-                </a>
-
-                <a href="<?= BASE_PATH ?>/forms/policy/CITP013-Diversity-Incl-and-C-Safety.pdf" target="_blank"
-                    rel="noopener" class="ss-policy-card">
-                    <h3>Diversity, Inclusion &amp; Child Safety</h3>
-                    <p>Our commitment to an inclusive and safe learning environment.</p>
-                    <span class="ss-policy-link">View PDF →</span>
-                </a>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>
@@ -380,6 +352,9 @@ $seo = [
                         concern,
                         by contacting us at
                         <a href="mailto:info@cornell.vic.edu.au">info@cornell.vic.edu.au</a>.
+                        Read our full
+                        <a href="<?= BASE_PATH ?>/assets/policies/citp036-privacy-policy-and-procedure.pdf"
+                            target="_blank" rel="noopener">Privacy Policy &amp; Procedure</a> (PDF).
                     </p>
 
                 </div>

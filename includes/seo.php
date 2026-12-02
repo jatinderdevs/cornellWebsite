@@ -39,6 +39,10 @@ $seoNoindex  = stripos($seoRobots, 'noindex') !== false;
 $seoJson     = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG;
 ?>
     <title><?= cn_e($seoTitle) ?></title>
+    <link rel="icon" href="<?= BASE_PATH ?>/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= BASE_PATH ?>/assets/images/logo/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="<?= BASE_PATH ?>/assets/images/logo/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b1d36" />
 <?php if ($seoDesc !== ''): ?>
     <meta name="description" content="<?= cn_e($seoDesc) ?>" />
 <?php endif; ?>

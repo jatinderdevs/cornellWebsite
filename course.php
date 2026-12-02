@@ -218,9 +218,9 @@ function cc_icon($name) {
                         <span class="fact-note">Request current pricing</span>
                     </div>
                     <div class="fact-item">
-                        <span class="fact-label">Location</span>
+                        <span class="fact-label">Location Available</span>
                         <span class="fact-value"><?= htmlspecialchars($course['location']) ?></span>
-                        <span class="fact-note">Level 5, 440 Elizabeth St</span>
+
                     </div>
                 </div>
             </div>
@@ -340,7 +340,9 @@ function cc_icon($name) {
 
                     </div>
 
-                    <img src="<?= BASE_PATH ?>/assets/images/courses/const.svg" width="400px" alt="">
+                    <img src="<?= BASE_PATH ?>/assets/images/courses/<?= ($course['category'] ?? '') === 'Hospitality' ? 'cooking-bro.svg' : 'const.svg' ?>"
+                        width="400" alt="">
+
                 </section>
 
                 <!-- Entry Requirements -->

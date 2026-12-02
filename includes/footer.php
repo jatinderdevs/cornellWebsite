@@ -64,10 +64,10 @@
                         <div class="footer-col">
                             <h4 class="footer-heading">Student Resources</h4>
                             <ul class="footer-links">
-                                <li><a href="<?= BASE_PATH ?>/student-support#resources">Student Handbook</a></li>
+                                <li><a href="<?= BASE_PATH ?>/assets/handbook/international-student-handbook.pdf" target="_blank" rel="noopener">Student Handbook</a></li>
                                 <li><a href="<?= BASE_PATH ?>/student-support#policies">Policies &amp; Procedures</a>
                                 </li>
-                                <li><a href="<?= BASE_PATH ?>/student-support#policies">Fees &amp; Refunds</a></li>
+                                <li><a href="<?= BASE_PATH ?>/assets/policies/citp029-fee-and-refund-policy-and-procedure.pdf" target="_blank" rel="noopener">Fees &amp; Refunds</a></li>
 
                             </ul>
                         </div>
@@ -122,7 +122,7 @@
             <!-- Bottom Bar -->
             <div class="footer-bottom">
                 <p class="copyright">
-                    © 2026 Cornell Institute of Training. All rights reserved. <br>
+                    © <?= date('Y') ?> Cornell Institute of Training. All rights reserved. <br>
                     Designed and developed by <strong> <a href="https://slashkode.com.au" class="text-primary"
                             target="_blank" rel="noopener">Slashkode</a></strong>
                 </p>

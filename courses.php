@@ -72,6 +72,9 @@ foreach ($courses as $key => $course) {
                 <button type="button" class="filter-pill" data-filter="Construction" aria-pressed="false">
                     Construction
                 </button>
+                <button type="button" class="filter-pill" data-filter="trade" aria-pressed="false">
+                    Trades
+                </button>
                 <button type="button" class="filter-pill" data-filter="Hospitality" aria-pressed="false">
                     Hospitality
                 </button>
