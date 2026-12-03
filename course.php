@@ -28,7 +28,7 @@ if (!$course) {
 
 // Helper values
 $pageTitle       = $course['title'] . (strlen($course['title']) <= 34 ? ' | Cornell Institute of Training' : ' | Cornell');
-$pageDescription = $course['short_desc'] ?? substr(strip_tags($course['description']), 0, 155);
+$pageDescription = $course['title'] . '. ' . $course['short_desc'];
 if (strlen($pageDescription) < 110) {
   $pageDescription .= ' Course code ' . $course['code'] . ', CRICOS ' . $course['cricos'] . '.';
 }
@@ -44,6 +44,17 @@ foreach (($course['units'] ?? []) as $u) {
 }
 $electiveCount = $unitsCount - $coreCount;
 $longDesc      = strlen($course['description'] ?? '') > 650;
+
+// Duration and fees (wording is the same on every course page)
+$weeks         = (int) $course['duration_weeks'];
+$studyWeeks    = (int) $course['study_weeks'];
+$weeksNote     = $studyWeeks . ' study weeks + ' . ($weeks - $studyWeeks) . ' holiday weeks';
+$hours         = (int) $course['hours_per_week'];
+$totalHours    = number_format($studyWeeks * $hours);
+$isHospitality = $course['category'] === 'Hospitality';
+$hasPrereq     = (bool) array_filter(array_column($course['units'], 'prereq'));
+$brochureUrl   = BASE_PATH . ($fees_brochure !== '' ? $fees_brochure : '/contact#enquire');
+$feePolicyUrl  = BASE_PATH . '/assets/policies/citp029-fee-and-refund-policy-and-procedure.pdf';
 
 $seo = [
     'title'       => $pageTitle,
@@ -108,52 +119,37 @@ function cc_icon($name) {
     <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/sections/cta.css">
 
     <!-- Structured Data (Course) -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Course",
-        "name": "<?= htmlspecialchars($course['title']) ?>",
-        "description": "<?= htmlspecialchars($pageDescription) ?>",
-        "provider": {
-            "@type": "Organization",
-            "name": "Cornell Institute of Training",
-            "url": "<?= BASE_URL ?>/",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Level 5, 440 Elizabeth Street",
-                "addressLocality": "Melbourne",
-                "addressRegion": "VIC",
-                "postalCode": "3000",
-                "addressCountry": "AU"
-            }
-        },
-        "offers": {
-            "@type": "Offer",
-            "category": "Paid",
-            "priceCurrency": "AUD",
-            "price": "<?= (int)$course['enrolment_fee'] ?>"
-        },
-        "hasCourseInstance": {
-            "@type": "CourseInstance",
-            "courseMode": "onsite",
-            "duration": "P<?= (int)$course['duration_weeks'] ?>W",
-            "location": {
-                "@type": "Place",
-                "name": "Cornell Institute of Training – Melbourne Campus",
-                "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "Level 5, 440 Elizabeth Street",
-                    "addressLocality": "Melbourne",
-                    "addressRegion": "VIC",
-                    "postalCode": "3000",
-                    "addressCountry": "AU"
-                }
-            }
-        },
-        "educationalCredentialAwarded": "<?= htmlspecialchars($course['code'] . ' - ' . $course['title']) ?>",
-        "occupationalCredentialAwarded": "<?= htmlspecialchars(implode(', ', $course['pathways_job'] ?? [])) ?>"
-    }
-    </script>
+    <?php
+    $place = fn(string $name, string $street, string $city, string $region, string $zip): array => [
+        '@type'   => 'Place',
+        'name'    => SITE_NAME . ' - ' . $name . ' Campus',
+        'address' => [
+            '@type' => 'PostalAddress', 'streetAddress' => $street, 'addressLocality' => $city,
+            'addressRegion' => $region, 'postalCode' => $zip, 'addressCountry' => 'AU',
+        ],
+    ];
+    $courseSchema = [
+        '@context'    => 'https://schema.org',
+        '@type'       => 'Course',
+        'name'        => $course['title'],
+        'courseCode'  => $course['code'],
+        'description' => $pageDescription,
+        'provider'    => ['@type' => 'Organization', 'name' => SITE_NAME, 'url' => BASE_URL . '/'],
+        'offers'      => ['@type' => 'Offer', 'category' => 'Paid'],
+        'hasCourseInstance' => [
+            '@type'          => 'CourseInstance',
+            'courseMode'     => 'onsite',
+            'courseWorkload' => 'PT' . $hours . 'H',
+            'duration'       => 'P' . $weeks . 'W',
+            'location'       => [
+                $place('Melbourne', 'Level 5, 440 Elizabeth Street', 'Melbourne', 'VIC', '3000'),
+                $place('Brisbane', '161 Brunswick Street', 'Fortitude Valley', 'QLD', '4006'),
+            ],
+        ],
+        'educationalCredentialAwarded' => $course['code'] . ' - ' . $course['title'],
+    ];
+    ?>
+    <script type="application/ld+json"><?= json_encode($courseSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 </head>
 
 <body>
@@ -179,9 +175,13 @@ function cc_icon($name) {
                         <span class="course-cricos">CRICOS: <?= htmlspecialchars($course['cricos']) ?></span>
                     </div>
 
-                    <h1 class="course-title">
-                        <?= htmlspecialchars($course['title']) ?>
-                    </h1>
+                    <div class="course-title-row">
+                        <h1 class="course-title">
+                            <?= htmlspecialchars($course['title']) ?>
+                        </h1>
+                        <img class="course-nrt" src="<?= BASE_PATH ?>/assets/images/general/ntr.png"
+                            alt="Nationally Recognised Training" width="755" height="634" />
+                    </div>
 
                     <p class="course-lead">
                         <?= htmlspecialchars($course['short_desc']) ?>
@@ -201,21 +201,18 @@ function cc_icon($name) {
                 <div class="course-facts-card">
                     <div class="fact-item">
                         <span class="fact-label">Duration</span>
-                        <span class="fact-value"><?= (int)$course['duration_weeks'] ?> weeks</span>
-                        <span class="fact-note">
-                            <?= (int)$course['contact_weeks'] ?> contact weeks · <?= (int)$course['hours_per_week'] ?>
-                            hrs/week
-                        </span>
+                        <span class="fact-value"><?= $weeks ?> weeks</span>
+                        <span class="fact-note"><?= $weeksNote ?></span>
                     </div>
                     <div class="fact-item">
-                        <span class="fact-label">Enrolment Fee</span>
-                        <span class="fact-value">$<?= number_format((int)$course['enrolment_fee']) ?></span>
-                        <span class="fact-note">Non-refundable</span>
+                        <span class="fact-label">Intakes</span>
+                        <span class="fact-value"><a href="<?= BASE_PATH ?>/contact#enquire">Contact us</a></span>
                     </div>
                     <div class="fact-item">
-                        <span class="fact-label">Tuition Fee</span>
-                        <span class="fact-value"><?= htmlspecialchars($course['tuition_fee']) ?></span>
-                        <span class="fact-note">Request current pricing</span>
+                        <span class="fact-label">Fees</span>
+                        <span class="fact-value"><a href="<?= $brochureUrl ?>">Cornell Fees Brochure</a></span>
+                        <span class="fact-note"><a href="<?= $feePolicyUrl ?>" target="_blank" rel="noopener">Fee and
+                                Refund Policy (CITP029)</a></span>
                     </div>
                     <div class="fact-item">
                         <span class="fact-label">Location Available</span>
@@ -235,6 +232,7 @@ function cc_icon($name) {
             <div class="container">
                 <ul class="cc-subnav-list" id="ccSubnavList">
                     <li><a href="#overview" class="is-active">Overview</a></li>
+                    <li><a href="#details">Details</a></li>
                     <li><a href="#pathways">Pathways</a></li>
                     <li><a href="#requirements">Entry</a></li>
                     <li><a href="#structure">Units</a></li>
@@ -258,18 +256,18 @@ function cc_icon($name) {
                     <ul class="cc-stats">
                         <li class="cc-stat">
                             <span class="cc-stat-ic"><?= cc_icon('clock') ?></span>
-                            <span class="cc-stat-val"><?= (int)$course['duration_weeks'] ?> weeks</span>
-                            <span class="cc-stat-label"><?= (int)$course['contact_weeks'] ?> contact weeks</span>
+                            <span class="cc-stat-val"><?= $weeks ?> weeks</span>
+                            <span class="cc-stat-label"><?= $weeksNote ?></span>
                         </li>
                         <li class="cc-stat">
                             <span class="cc-stat-ic"><?= cc_icon('calendar') ?></span>
-                            <span class="cc-stat-val"><?= (int)$course['hours_per_week'] ?> hrs / week</span>
-                            <span class="cc-stat-label">Scheduled study</span>
+                            <span class="cc-stat-val"><?= $hours ?> hrs / week</span>
+                            <span class="cc-stat-label">Plus about 5 hours self-study</span>
                         </li>
                         <li class="cc-stat">
                             <span class="cc-stat-ic"><?= cc_icon('users') ?></span>
                             <span class="cc-stat-val">Face-to-face</span>
-                            <span class="cc-stat-label">Plus independent study</span>
+                            <span class="cc-stat-label">Full time</span>
                         </li>
                         <li class="cc-stat">
                             <span class="cc-stat-ic"><?= cc_icon('pin') ?></span>
@@ -288,6 +286,35 @@ function cc_icon($name) {
                         <?= cc_icon('arrow') ?>
                     </button>
                     <?php endif; ?>
+                </section>
+
+                <!-- Course details -->
+                <section class="cc-block" id="details" data-spy>
+                    <h2 class="cc-h2">Course details</h2>
+                    <dl class="cc-details">
+                        <div>
+                            <dt>Study mode</dt>
+                            <dd>Full time, face to face, <?= $hours ?> hours a week (<?= $totalHours ?> scheduled hours)
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Campuses</dt>
+                            <dd>Melbourne: Level 5, 440 Elizabeth Street, Melbourne VIC 3000<br />
+                                Brisbane: 161 Brunswick Street, Fortitude Valley QLD 4006</dd>
+                        </div>
+                        <div>
+                            <dt>Practical training</dt>
+                            <dd><?= htmlspecialchars($course['practical']) ?></dd>
+                        </div>
+                        <div>
+                            <dt>What you need</dt>
+                            <dd><?= htmlspecialchars($course['what_you_need']) ?></dd>
+                        </div>
+                        <div>
+                            <dt>Licensing</dt>
+                            <dd><?= htmlspecialchars($course['licensing']) ?></dd>
+                        </div>
+                    </dl>
                 </section>
 
                 <!-- Pathways -->
@@ -311,7 +338,7 @@ function cc_icon($name) {
                             <div class="cc-tabpanel is-active" role="tabpanel" id="panel-careers"
                                 aria-labelledby="tab-careers">
                                 <?php if (!empty($course['pathways_job'])): ?>
-                                <p class="cc-panel-lead">This qualification provides a pathway to work as a:</p>
+                                <p class="cc-panel-lead">Possible job roles:</p>
                                 <ul class="cc-chips">
                                     <?php foreach ($course['pathways_job'] as $job): ?>
                                     <li class="cc-chip"><?= cc_icon('check') ?><?= htmlspecialchars($job) ?></li>
@@ -351,43 +378,43 @@ function cc_icon($name) {
 
                     <h2 class="cc-h2">Entry requirements</h2>
 
+                    <p class="cc-lead"><?= htmlspecialchars($course['entry_note']) ?></p>
+
                     <div class="cc-req-grid">
-                        <div class="cc-req">
-                            <span class="cc-req-ic"><?= cc_icon('book') ?></span>
-                            <h3>Academic</h3>
-                            <p>Australian Year 12 (or equivalent from other countries)</p>
-                        </div>
                         <div class="cc-req">
                             <span class="cc-req-ic"><?= cc_icon('id') ?></span>
                             <h3>Age</h3>
-                            <p>Must be 18 years or older at course commencement</p>
+                            <p>18 years or older when the course starts.</p>
+                        </div>
+                        <div class="cc-req">
+                            <span class="cc-req-ic"><?= cc_icon('book') ?></span>
+                            <h3>Academic</h3>
+                            <p>Australian Year 12, or an overseas equivalent accepted by Cornell.</p>
                         </div>
                         <div class="cc-req">
                             <span class="cc-req-ic"><?= cc_icon('chat') ?></span>
-                            <h3>Other</h3>
-                            <p>Pre-enrolment needs analysis, interview and LLND assessment may be required</p>
+                            <h3>English</h3>
+                            <p>IELTS Academic 6.0 overall, or an equivalent result from a test accepted by the
+                                Department of Home Affairs. Results must be less than 2 years old.</p>
                         </div>
-                    </div>
-
-                    <div class="cc-english">
-                        <div class="cc-english-head">
+                        <div class="cc-req">
+                            <span class="cc-req-ic"><?= cc_icon('pencil') ?></span>
+                            <h3>Pre-Enrolment Review</h3>
+                            <p>Complete the <a href="<?= BASE_PATH ?>/assets/forms/citf015-pre-enrolment-review-form.pdf"
+                                    target="_blank" rel="noopener">Pre-Enrolment Review (CITF015)</a>, including a
+                                language, literacy, numeracy and digital skills check. An interview may be needed.</p>
+                        </div>
+                        <div class="cc-req">
+                            <span class="cc-req-ic"><?= cc_icon('tool') ?></span>
+                            <h3>Equipment</h3>
+                            <p>Access to a laptop or computer, the internet and an email address.</p>
+                        </div>
+                        <div class="cc-req">
                             <span class="cc-req-ic"><?= cc_icon('globe') ?></span>
-                            <div>
-                                <h3>English language proficiency</h3>
-                                <p>Pick your test to see the minimum score.</p>
-                            </div>
-                        </div>
-                        <div class="cc-seg" role="group" aria-label="English test" id="ccEnglish">
-                            <button type="button" class="is-active" data-score="6.0" data-note="overall"
-                                aria-pressed="true">IELTS Academic</button>
-                            <button type="button" data-score="60 – 78" data-note="overall (iBT)"
-                                aria-pressed="false">TOEFL iBT</button>
-                            <button type="button" data-score="51.6" data-note="overall" aria-pressed="false">PTE
-                                Academic</button>
-                        </div>
-                        <div class="cc-score" aria-live="polite">
-                            <span class="cc-score-val" id="ccScoreVal">6.0</span>
-                            <span class="cc-score-note">minimum <span id="ccScoreNote">overall</span></span>
+                            <h3>Visa</h3>
+                            <p>A valid Australian visa that allows you to study, usually a Student visa (subclass 500).
+                                Cornell's English requirement is separate from the Department of Home Affairs' visa
+                                requirements; meeting one does not automatically meet the other.</p>
                         </div>
                     </div>
                 </section>
@@ -395,8 +422,10 @@ function cc_icon($name) {
                 <!-- Course Structure -->
                 <section class="cc-block" id="structure" data-spy>
                     <p class="cc-eyebrow">Course structure</p>
-                    <h2 class="cc-h2"><?= $unitsCount ?> units, Core + Elective</h2>
-                    <p class="cc-lead">Practical and technical skills you can use at work from day one.</p>
+                    <h2 class="cc-h2"><?= $unitsCount ?> units: <?= $coreCount ?> core + <?= $electiveCount ?> electives</h2>
+                    <?php if ($hasPrereq): ?>
+                    <p class="cc-lead">* = has a prerequisite unit; Cornell schedules prerequisites first.</p>
+                    <?php endif; ?>
 
                     <?php if (!empty($course['units'])): ?>
                     <div class="cc-units" id="ccUnits" data-visible="<?= (int)$visibleUnits ?>">
@@ -425,7 +454,7 @@ function cc_icon($name) {
                             <?php $type = strtolower($unit['type']) === 'core' ? 'core' : 'elective'; ?>
                             <li class="cc-unit" data-type="<?= $type ?>"
                                 data-search="<?= htmlspecialchars(strtolower($unit['code'] . ' ' . $unit['title'])) ?>">
-                                <span class="cc-unit-code"><?= htmlspecialchars($unit['code']) ?></span>
+                                <span class="cc-unit-code"><?= htmlspecialchars($unit['code']) ?><?= !empty($unit['prereq']) ? ' *' : '' ?></span>
                                 <span class="cc-unit-title"><?= htmlspecialchars($unit['title']) ?></span>
                                 <span class="badge <?= $type ?>"><?= htmlspecialchars($unit['type']) ?></span>
                             </li>
@@ -458,30 +487,22 @@ function cc_icon($name) {
                         <div class="cc-panel">
                             <h3><?= cc_icon('pencil') ?> Assessment methods</h3>
                             <ul class="cc-checklist">
-                                <?php if (!empty($course['assessment'])): ?>
                                 <?php foreach ($course['assessment'] as $method): ?>
                                 <li><?= cc_icon('check') ?><?= htmlspecialchars($method) ?></li>
                                 <?php endforeach; ?>
-                                <?php else: ?>
-                                <li><?= cc_icon('check') ?>Demonstrations</li>
-                                <li><?= cc_icon('check') ?>Written Questions &amp; Answers</li>
-                                <li><?= cc_icon('check') ?>Case Studies</li>
-                                <li><?= cc_icon('check') ?>Projects</li>
-                                <?php endif; ?>
                             </ul>
+                            <p class="cc-panel-note">Across our courses, assessment methods are written questions,
+                                practical demonstrations observed by the assessor, projects and case studies,
+                                presentations, and workplace or third-party reports where the course includes placement.
+                                Students get two free resubmissions for each task.</p>
                         </div>
 
                         <div class="cc-panel">
-                            <h3><?= cc_icon('users') ?> Mode of delivery</h3>
-                            <p>Face-to-face training combined with independent study.</p>
-                            <ul class="cc-chips cc-chips--sm">
-                                <li class="cc-chip">Trainer demonstrations</li>
-                                <li class="cc-chip">Practical tasks</li>
-                                <li class="cc-chip">Case studies</li>
-                                <li class="cc-chip">Group work</li>
-                                <li class="cc-chip">Simulated workplace</li>
-                                <li class="cc-chip">Homework &amp; research</li>
-                            </ul>
+                            <h3><?= cc_icon('users') ?> Mode of study</h3>
+                            <p>Full time, face to face, <?= $hours ?> scheduled hours a week during teaching weeks, plus
+                                about 5 hours a week of self-study.</p>
+                            <p>Classes run at the campus; practical classes run in a training kitchen or workshop. No
+                                online study counts towards attendance.</p>
                         </div>
                     </div>
                 </section>
@@ -495,16 +516,15 @@ function cc_icon($name) {
                         <div class="cc-feature">
                             <span class="cc-req-ic"><?= cc_icon('refresh') ?></span>
                             <h3>Recognition of Prior Learning (RPL)</h3>
-                            <p>You may be eligible for RPL based on previous skills and experience. This can reduce
-                                the time and cost of your course.</p>
+                            <p>Available for previous skills and experience. The fee is quoted in writing. Credit may
+                                shorten the course and change the fees.</p>
                             <a href="<?= BASE_PATH ?>/contact#enquire" class="cc-link-btn"><span>Check my
                                     eligibility</span><?= cc_icon('arrow') ?></a>
                         </div>
                         <div class="cc-feature">
                             <span class="cc-req-ic"><?= cc_icon('swap') ?></span>
                             <h3>Credit Transfer</h3>
-                            <p>If you have previously completed identical units with another Australian RTO, you can
-                                apply for Credit Transfer.</p>
+                            <p>Available at no charge. Credit may shorten the course and change the fees.</p>
                             <a href="<?= BASE_PATH ?>/contact#enquire" class="cc-link-btn"><span>Ask about
                                     credit</span><?= cc_icon('arrow') ?></a>
                         </div>
@@ -528,9 +548,10 @@ function cc_icon($name) {
                                 </button>
                             </h3>
                             <div class="cc-faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
-                                <p>Applicants must be 18 years or older, hold Australian Year 12 (or equivalent), and
-                                    meet the English language requirements (IELTS 6.0 overall or equivalent). A
-                                    pre-enrolment needs analysis and interview may also be required.</p>
+                                <p>You must be 18 years or older when the course starts, hold Australian Year 12 (or an
+                                    overseas equivalent accepted by Cornell), have IELTS Academic 6.0 overall or an
+                                    accepted equivalent, and complete the Pre-Enrolment Review. See <a
+                                        href="#requirements">all entry requirements</a>.</p>
                             </div>
                         </div>
 
@@ -543,9 +564,8 @@ function cc_icon($name) {
                                 </button>
                             </h3>
                             <div class="cc-faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
-                                <p>This course runs for <?= (int)$course['duration_weeks'] ?> weeks
-                                    (<?= (int)$course['contact_weeks'] ?> contact weeks) with approximately
-                                    <?= (int)$course['hours_per_week'] ?> scheduled hours per week.</p>
+                                <p>This course runs for <?= $weeks ?> weeks (<?= $weeksNote ?>), with <?= $hours ?>
+                                    scheduled hours a week during teaching weeks.</p>
                             </div>
                         </div>
 
@@ -573,9 +593,8 @@ function cc_icon($name) {
                                 </button>
                             </h3>
                             <div class="cc-faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
-                                <p>Training is delivered face-to-face at our
-                                    <?= htmlspecialchars($course['location']) ?> campus (Level 5, 440 Elizabeth Street,
-                                    Melbourne VIC 3000).</p>
+                                <p>Face to face at our campuses in Melbourne (Level 5, 440 Elizabeth Street, Melbourne
+                                    VIC 3000) and Brisbane (161 Brunswick Street, Fortitude Valley QLD 4006).</p>
                             </div>
                         </div>
 
@@ -588,12 +607,30 @@ function cc_icon($name) {
                                 </button>
                             </h3>
                             <div class="cc-faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
-                                <p>You can call us on 1300 195 612, email info@cornell.vic.edu.au, or use the enquire
+                                <p>You can call us on 03 4445 7200, email info@cornell.vic.edu.au, or use the enquire
                                     button on this page. Our team will guide you through the next available intake and
                                     enrolment process.</p>
                             </div>
                         </div>
                     </div>
+                </section>
+
+                <!-- Further information -->
+                <section class="cc-block" id="further-information">
+                    <h2 class="cc-h2">Further information</h2>
+                    <ol class="cc-further">
+                        <li>Cornell Institute of Training does not guarantee that a student will obtain a particular
+                            employment outcome after completing this course.</li>
+                        <li>Cornell does not promise any migration outcome from undertaking this course, and does not
+                            guarantee a successful skills assessment outcome.</li>
+                        <?php if ($isHospitality): ?>
+                        <li>No licence is needed to work as a cook or hospitality manager. Some employers also ask for a
+                            Responsible Service of Alcohol (RSA) certificate, which is not part of this course.</li>
+                        <?php else: ?>
+                        <li>A qualification alone does not give a trade or builder's licence. Licensing depends on the
+                            work and the state or territory.</li>
+                        <?php endif; ?>
+                    </ol>
                 </section>
 
             </div>
@@ -604,8 +641,8 @@ function cc_icon($name) {
         <!-- Mobile sticky enquiry bar -->
         <div class="cc-mobilebar" id="ccMobileBar">
             <div class="cc-mobilebar-info">
-                <strong>$<?= number_format((int)$course['enrolment_fee']) ?></strong>
-                <span>enrolment fee</span>
+                <strong><?= $weeks ?> weeks</strong>
+                <span>full time</span>
             </div>
             <a href="<?= BASE_PATH ?>/contact#enquire" class="btn-pill btn-pill-accent">
                 Enquire <span class="btn-icon">→</span>

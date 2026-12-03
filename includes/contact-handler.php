@@ -123,7 +123,7 @@ function contact_handle(array $post, array $courses = [])
         return $result(
             false,
             500,
-            "We couldn't send your message right now. Please email " . CONTACT_TO . ' or call 1300 195 612.'
+            "We couldn't send your message right now. Please email " . CONTACT_TO . ' or call 03 4445 7200.'
         );
     }
 

@@ -85,11 +85,12 @@ $seoJson     = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG;
         '@type'      => 'EducationalOrganization',
         '@id'        => $seoBase . '/#organization',
         'name'       => SITE_NAME,
+        'legalName'  => 'McEvoy & Doust Pty Ltd',
         'url'        => $seoBase . '/',
         'logo'       => $seoBase . '/assets/images/logo/logotransparent.png',
         'telephone'  => SITE_PHONE,
         'email'      => SITE_EMAIL,
-        'identifier' => ['TOID ' . TOID, 'CRICOS ' . CRICOS],
+        'identifier' => ['RTO code ' . TOID, 'CRICOS ' . CRICOS],
         'sameAs'     => [
             'https://www.facebook.com/profile.php?id=100090548090602',
             'https://www.instagram.com/cornellinstituteoftraining/',

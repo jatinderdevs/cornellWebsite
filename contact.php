@@ -91,7 +91,7 @@ foreach ($courses as $c) {
 $faqs = [
   [
     'q' => 'How do I enrol?',
-    'a' => 'Send us an enquiry using the form above or call <a href="tel:1300195612">1300 195 612</a>. Our team will guide you through the next available intake. International students can also download the application form from <a href="' . BASE_PATH . '/student-support#forms">Student Forms</a>.',
+    'a' => 'Send us an enquiry using the form above or call <a href="tel:+61344457200">03 4445 7200</a>. Our team will guide you through the next available intake. International students can also download the application form from <a href="' . BASE_PATH . '/student-support#forms">Student Forms</a>.',
   ],
   [
     'q' => 'Which courses can I study?',
@@ -177,7 +177,7 @@ $faqSchema = [
     <section class="ct-channels" aria-label="Contact details">
         <div class="container">
             <div class="ct-channels-grid">
-                <a href="tel:1300195612" class="ct-channel">
+                <a href="tel:+61344457200" class="ct-channel">
                     <span class="ct-channel-icon" aria-hidden="true">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -187,7 +187,7 @@ $faqSchema = [
                     </span>
                     <span class="ct-channel-body">
                         <span class="ct-channel-label">Call us</span>
-                        <span class="ct-channel-value">1300 195 612</span>
+                        <span class="ct-channel-value">03 4445 7200</span>
                         <span class="ct-channel-hint">Enrolments &amp; general enquiries</span>
                     </span>
                 </a>
@@ -351,7 +351,7 @@ $faqSchema = [
                         </div>
                         <h2 tabindex="-1">Message sent</h2>
                         <p>Thanks &ndash; we&rsquo;ve received your enquiry and will be in touch soon. Need us sooner?
-                            Call <a href="tel:1300195612">1300 195 612</a>.</p>
+                            Call <a href="tel:+61344457200">03 4445 7200</a>.</p>
                         <button type="button" class="btn-pill btn-pill-primary" id="ctAnother">
                             Send another <span class="btn-icon">↗</span>
                         </button>

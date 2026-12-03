@@ -13,7 +13,7 @@ function mail_confirmation(array $d): array
 {
     $when    = $d['submitted_at']->format('j M Y, g:i a T');
     $first   = preg_split('/\s+/', $d['name'])[0];
-    $phone   = mail_const('SITE_PHONE', '1300 195 612');
+    $phone   = mail_const('SITE_PHONE', '03 4445 7200');
     $inbox   = mail_const('SITE_EMAIL', 'info@cornell.vic.edu.au');
     $subject = "We've received your enquiry \u{2013} Cornell Institute of Training";
 
@@ -55,7 +55,7 @@ function mail_confirmation(array $d): array
           . "Melbourne: Level 5, 440 Elizabeth Street, Melbourne VIC 3000\n"
           . "Brisbane: 161 Brunswick Street, Fortitude Valley QLD 4006\n\n"
           . "This is an automatic confirmation. If you didn't send this enquiry, you can safely ignore this email.\n"
-          . "--\nCornell Institute of Training | RTO TOID " . mail_const('TOID', '6074') . " | CRICOS " . mail_const('CRICOS', '03892A');
+          . "--\nCornell Institute of Training | RTO code " . mail_const('TOID', '6074') . " | CRICOS " . mail_const('CRICOS', '03892A');
 
     return ['subject' => $subject, 'html' => $html, 'text' => $text];
 }

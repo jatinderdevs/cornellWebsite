@@ -2,7 +2,7 @@
 require_once __DIR__ . '/config.php';
 $seo = [
     'title' => 'About Us | Cornell Institute of Training',
-    'description' => 'Cornell Institute of Training is a nationally recognised RTO (TOID 6074, CRICOS 03892A) offering practical vocational education in Melbourne and Brisbane.',
+    'description' => 'Cornell Institute of Training is a nationally recognised RTO (RTO code 6074, CRICOS 03892A) offering practical vocational education in Melbourne and Brisbane.',
     'path' => '/about',
     'breadcrumbs' => [['Home', '/'], ['About', '/about']],
     'org' => true,

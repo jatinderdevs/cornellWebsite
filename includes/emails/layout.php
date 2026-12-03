@@ -63,7 +63,7 @@ function mail_button(string $href, string $label): string
  */
 function mail_layout(string $preheader, string $heading, string $contentHtml): string
 {
-    $phone = mail_const('SITE_PHONE', '1300 195 612');
+    $phone = mail_const('SITE_PHONE', '03 4445 7200');
     $email = mail_const('SITE_EMAIL', 'info@cornell.vic.edu.au');
     $toid  = mail_const('TOID', '6074');
     $cric  = mail_const('CRICOS', '03892A');
@@ -105,7 +105,7 @@ function mail_layout(string $preheader, string $heading, string $contentHtml): s
           <a href="mailto:' . mail_e($email) . '" style="color:#035bce;text-decoration:none;">' . mail_e($email) . '</a>
           &nbsp;&middot;&nbsp;
           <a href="' . mail_e(MAIL_SITE_URL) . '" style="color:#035bce;text-decoration:none;">cornell.vic.edu.au</a><br>
-          RTO TOID ' . mail_e($toid) . ' &nbsp;|&nbsp; CRICOS ' . mail_e($cric) . '
+          RTO code ' . mail_e($toid) . ' &nbsp;|&nbsp; CRICOS ' . mail_e($cric) . '
         </td></tr>
       </table>
     </td></tr>

@@ -12,7 +12,7 @@
                     </a>
 
                     <p class="footer-rto">
-                        <strong>TOID: 6074</strong> &nbsp;|&nbsp;
+                        <strong>RTO code 6074</strong> &nbsp;|&nbsp;
                         <strong>CRICOS: 03892A</strong>
                     </p>
 
@@ -23,7 +23,7 @@
                     </p>
 
                     <div class="footer-contact">
-                        <a href="tel:1300195612">1300 195 612</a>
+                        <a href="tel:+61344457200">03 4445 7200</a>
                         <a href="mailto:info@cornell.vic.edu.au">info@cornell.vic.edu.au</a>
                     </div>
 
@@ -55,7 +55,7 @@
                             <h4 class="footer-heading">Quick Links</h4>
                             <ul class="footer-links">
                                 <li><a href="<?= BASE_PATH ?>/courses">Our Courses</a></li>
-                                <li><a href="<?= BASE_PATH ?>/agents">Agent Portal</a></li>
+                                <li><a href="<?= BASE_PATH ?>/agents">Agents Hub</a></li>
                                 <li><a href="<?= BASE_PATH ?>/contact">Contact Us</a></li>
                                 <li><a href="<?= BASE_PATH ?>/student-support#forms">Student Forms</a></li>
                             </ul>
@@ -122,7 +122,7 @@
             <!-- Bottom Bar -->
             <div class="footer-bottom">
                 <p class="copyright">
-                    © <?= date('Y') ?> Cornell Institute of Training. All rights reserved. <br>
+                    © <?= date('Y') ?> McEvoy &amp; Doust Pty Ltd t/a Cornell Institute of Training. All rights reserved. <br>
                     Designed and developed by <strong> <a href="https://slashkode.com.au" class="text-primary"
                             target="_blank" rel="noopener">Slashkode</a></strong>
                 </p>

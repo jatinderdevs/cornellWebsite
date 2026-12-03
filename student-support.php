@@ -145,7 +145,7 @@ $seo = [
                     </div>
                     <h3>Contact Support Team</h3>
                     <p>Reach us any time — we’re here to answer questions and point you in the right direction.</p>
-                    <a href="mailto:info@cornell.vic.edu.au" class="ss-card-link">Email support →</a>
+                    <a href="<?= BASE_PATH ?>/contact#enquire" class="ss-card-link">Need support →</a>
                 </article>
             </div>
         </div>
@@ -181,7 +181,8 @@ $seo = [
                     <span class="ss-resource-action">View policy →</span>
                 </a>
 
-                <a href="mailto:info@cornell.vic.edu.au" class="ss-resource-card">
+
+                <a href="<?= BASE_PATH ?>/contact#enquire" class="ss-resource-card">
                     <h3>Timetables</h3>
                     <p>Request current class timetables and intake schedules from the student team.</p>
                     <span class="ss-resource-action">Request timetable →</span>
@@ -282,7 +283,7 @@ $seo = [
                 <p>
                     Download, complete on your device and email to
                     <a href="mailto:info@cornell.vic.edu.au">info@cornell.vic.edu.au</a>.
-                    Not sure which form you need? Call <a href="tel:1300195612">1300 195 612</a>.
+                    Not sure which form you need? Call <a href="tel:+61344457200">03 4445 7200</a>.
                 </p>
             </div>
         </div>
@@ -429,8 +430,8 @@ $seo = [
                     <a href="mailto:info@cornell.vic.edu.au" class="btn-pill btn-pill-accent">
                         Email Us <span class="btn-icon">→</span>
                     </a>
-                    <a href="tel:1300195612" class="btn-pill btn-pill-secondary">
-                        Call 1300 195 612 <span class="btn-icon">→</span>
+                    <a href="tel:+61344457200" class="btn-pill btn-pill-secondary">
+                        Call 03 4445 7200 <span class="btn-icon">→</span>
                     </a>
                 </div>
             </div>

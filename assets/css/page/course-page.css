@@ -121,6 +121,33 @@
   color: var(--color-primary);
 }
 
+/* Title with Nationally Recognised Training logo */
+.course-title-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: var(--space-md);
+}
+
+.course-title-row .course-title {
+  margin-bottom: 0;
+}
+
+.course-nrt {
+  flex: none;
+  width: 92px;
+  height: auto;
+  padding: 0.5rem;
+  background: #fff;
+  border-radius: var(--radius-lg);
+}
+
+.fact-item a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Facts card */
 .course-facts-card {
   background: rgb(255 255 255 / 60%);
@@ -605,6 +632,73 @@
   font-size: var(--fs-small);
   color: var(--color-text-muted);
   line-height: 1.6;
+}
+
+/* Course details table */
+.cc-details {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.cc-details > div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 0.9rem 1.4rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cc-details > div:last-child {
+  border-bottom: none;
+}
+
+.cc-details dt {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.cc-details dd {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.cc-details a,
+.cc-req a,
+.cc-faq-a a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cc-panel .cc-panel-note {
+  margin: 1.1rem 0 0;
+}
+
+.cc-further {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: decimal;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 600px) {
+  .cc-details > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-nrt {
+    width: 72px;
+  }
 }
 
 /* English selector */

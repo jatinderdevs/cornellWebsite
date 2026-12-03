@@ -162,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (first) focusField(first);
     } catch (err) {
       showStatus(
-        "Something went wrong sending your message. Please try again, or email info@cornell.vic.edu.au or call 1300 195 612.",
+        "Something went wrong sending your message. Please try again, or email info@cornell.vic.edu.au or call 03 4445 7200.",
       );
     } finally {
       setBusy(false);

@@ -109,16 +109,8 @@ foreach ($courses as $key => $course) {
                         alt="Australian Qualifications Framework (AQF) logo" />
                 </div>
                 <div class="trustcard">
-                    <img src="<?= BASE_PATH ?>/assets/images/general/asqa.webp"
-                        alt="ASQA - Australian Skills Quality Authority logo" />
-                </div>
-                <div class="trustcard">
                     <img src="<?= BASE_PATH ?>/assets/images/general/ntr.png"
                         alt="Nationally Recognised Training logo" />
-                </div>
-                <div class="trustcard">
-                    <img src="<?= BASE_PATH ?>/assets/images/general/trainiggov.jpg"
-                        alt="training.gov.au national register logo" />
                 </div>
             </div>
         </div>

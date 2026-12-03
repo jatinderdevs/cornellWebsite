@@ -58,7 +58,7 @@ function ag_e(?string $s): string
 $apply_url   = agent_url($agent_settings['apply_url'] ?? '');
 $form_url    = trim($agent_settings['form_url'] ?? '');
 $support_em  = $agent_settings['support_email'] ?? 'info@cornell.vic.edu.au';
-$support_ph  = $agent_settings['support_phone'] ?? '1300 195 612';
+$support_ph  = $agent_settings['support_phone'] ?? '03 4445 7200';
 ?>
 <!doctype html>
 <html lang="en">
@@ -112,7 +112,7 @@ $support_ph  = $agent_settings['support_phone'] ?? '1300 195 612';
             <div class="ag-facts-grid">
                 <div class="ag-fact">
                     <span class="ag-fact-number">6074</span>
-                    <span class="ag-fact-label">RTO code (TOID)</span>
+                    <span class="ag-fact-label">RTO code</span>
                 </div>
                 <div class="ag-fact">
                     <span class="ag-fact-number">03892A</span>
@@ -260,8 +260,8 @@ $support_ph  = $agent_settings['support_phone'] ?? '1300 195 612';
                 <li class="ag-step">
                     <span class="ag-step-num">1</span>
                     <h3>Apply</h3>
-                    <p>Complete the online application on our agent
-                        portal<?= $form_url !== '' ? ' or send us the application form' : '' ?>.</p>
+                    <p>Complete and sign the application form, then email it with your supporting documents to
+                        <a href="mailto:<?= ag_e($support_em) ?>"><?= ag_e($support_em) ?></a>.</p>
                 </li>
                 <li class="ag-step">
                     <span class="ag-step-num">2</span>
@@ -283,7 +283,8 @@ $support_ph  = $agent_settings['support_phone'] ?? '1300 195 612';
                 </a>
                 <?php endif; ?>
                 <?php if ($form_url !== ''): ?>
-                <a href="<?= ag_e($form_url) ?>" class="btn-pill ag-btn-outline" download>
+                <a href="<?= ag_e($form_url) ?>"
+                    class="btn-pill <?= $apply_url ? 'ag-btn-outline' : 'btn-pill-accent' ?>" download>
                     Download application form <span class="btn-icon">↓</span>
                 </a>
                 <?php endif; ?>
@@ -408,8 +409,9 @@ $support_ph  = $agent_settings['support_phone'] ?? '1300 195 612';
                         <span class="ag-faq-icon"></span>
                     </button>
                     <div class="ag-faq-answer">
-                        <p>Use the “Apply now” link above. Our team reviews your application and
-                            contacts you.</p>
+                        <p>Download the <a href="<?= ag_e($form_url) ?>" download>Education Agent Application
+                                Form</a>, complete and sign it, and email it to us with your supporting documents. Our
+                            team reviews your application and contacts you.</p>
                     </div>
                 </div>
 
@@ -479,12 +481,16 @@ $support_ph  = $agent_settings['support_phone'] ?? '1300 195 612';
             <div class="ag-cta-box">
                 <div>
                     <h2>Ready to partner with Cornell?</h2>
-                    <p>Apply through the agent portal or get in touch.</p>
+                    <p>Download the application form or get in touch.</p>
                 </div>
                 <div class="ag-cta-actions">
                     <?php if ($apply_url): ?>
                     <a href="<?= ag_e($apply_url) ?>" target="_blank" rel="noopener" class="btn-pill btn-pill-accent">
                         Apply Now <span class="btn-icon">→</span>
+                    </a>
+                    <?php elseif ($form_url !== ''): ?>
+                    <a href="<?= ag_e($form_url) ?>" class="btn-pill btn-pill-accent" download>
+                        Application Form <span class="btn-icon">↓</span>
                     </a>
                     <?php endif; ?>
                     <a href="mailto:<?= ag_e($support_em) ?>" class="btn-pill btn-pill-secondary">

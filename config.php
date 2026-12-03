@@ -35,6 +35,6 @@ if ($isLocal) {
 // ---------------------------------------------------------------------------
 define('SITE_NAME', 'Cornell Institute of Training');
 define('SITE_EMAIL', 'info@cornell.vic.edu.au');
-define('SITE_PHONE', '1300 195 612');
+define('SITE_PHONE', '03 4445 7200');
 define('TOID', '6074');
 define('CRICOS', '03892A');

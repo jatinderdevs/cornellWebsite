@@ -28,14 +28,15 @@
    Page settings (links and contact details used on the agents page)
    --------------------------------------------------------------- */
 $agent_settings = [
-    // "Apply via Agent Portal" button. Replace with your real portal link.
-    'apply_url'     => 'https://agents.cornell.vic.edu.au',
+    // Online agent portal link. Leave '' while there is no portal: the
+    // application form below is then the only way to apply.
+    'apply_url'     => '',
 
     // PDF link for "Download application form". Leave '' to hide the button.
-    'form_url'      => '',
+    'form_url'      => BASE_PATH . '/assets/forms/citf068-education-agent-application-form.pdf',
 
     'support_email' => 'info@cornell.vic.edu.au',
-    'support_phone' => '1300 195 612',
+    'support_phone' => '03 4445 7200',
 ];
 
 /* ---------------------------------------------------------------

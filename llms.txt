@@ -1,14 +1,14 @@
 # Cornell Institute of Training
 
-> Cornell Institute of Training is an Australian Registered Training Organisation (RTO) delivering nationally recognised vocational courses in construction trades and hospitality to domestic and international students at campuses in Melbourne (VIC) and Brisbane (QLD). Provider identifiers: TOID 6074, CRICOS Provider Code 03892A.
+> Cornell Institute of Training is an Australian Registered Training Organisation (RTO) delivering nationally recognised vocational courses in construction trades and hospitality to domestic and international students at campuses in Melbourne (VIC) and Brisbane (QLD). Provider identifiers: RTO code 6074, CRICOS Provider Code 03892A.
 
 Key facts:
 
-- Legal/trading name: Cornell Institute of Training
-- RTO code (TOID): 6074 | CRICOS Provider Code: 03892A
+- Legal name: McEvoy & Doust Pty Ltd t/a Cornell Institute of Training
+- RTO code: 6074 | CRICOS Provider Code: 03892A
 - Melbourne campus: Level 5, 440 Elizabeth Street, Melbourne VIC 3000
 - Brisbane campus: 161 Brunswick Street, Fortitude Valley QLD 4006
-- Phone: 1300 195 612 | Email: info@cornell.vic.edu.au
+- Phone: 03 4445 7200 | Email: info@cornell.vic.edu.au
 - Canonical site: https://cornell.vic.edu.au (HTTPS, non-www). Course pages live at /course/{slug}.
 - Course codes, CRICOS course codes and durations below match the course pages. Fees, intakes and entry requirements can change; always refer to the linked course page or contact the institute for current details.
 
@@ -45,6 +45,7 @@ All delivered in Melbourne and Brisbane.
 - [International Student Handbook (PDF)](https://cornell.vic.edu.au/assets/handbook/international-student-handbook.pdf): Rights, responsibilities, support services and living and studying in Australia
 - [Student forms](https://cornell.vic.edu.au/student-support#forms): Application, enrolment, RPL, credit transfer, deferral, withdrawal, refund, complaints and other forms
 - [International Student Application Form (PDF)](https://cornell.vic.edu.au/assets/forms/international-student-application-form.pdf): Application form for international students
+- [Education Agent Application Form (PDF)](https://cornell.vic.edu.au/assets/forms/citf068-education-agent-application-form.pdf): For agencies applying to represent Cornell
 
 ## Policies and procedures
 
