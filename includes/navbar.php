@@ -18,15 +18,17 @@
      <div class="container header-container">
          <!-- Logo -->
          <a href="<?= BASE_PATH ?>/" class="header-logo">
-             <img src="<?= BASE_PATH ?>/assets/images/logo/mainlogo.png" alt="Cornell Institute of Training"
+             <img src="<?= BASE_PATH ?>/assets/images/logo/logo.png" alt="Cornell Institute of Training"
                  class="header-logo-img" />
          </a>
 
          <!-- Desktop Navigation -->
          <nav class="header-nav" id="headerNav">
              <ul class="header-menu">
-                 <li><a href="<?= BASE_PATH ?>/" class="header-link<?= $navClass('home') ?>"<?= $navAria('home') ?>>Home</a></li>
-                 <li><a href="<?= BASE_PATH ?>/courses" class="header-link<?= $navClass('courses') ?>"<?= $navAria('courses') ?>>Courses</a></li>
+                 <li><a href="<?= BASE_PATH ?>/" class="header-link<?= $navClass('home') ?>"
+                         <?= $navAria('home') ?>>Home</a></li>
+                 <li><a href="<?= BASE_PATH ?>/courses" class="header-link<?= $navClass('courses') ?>"
+                         <?= $navAria('courses') ?>>Courses</a></li>
 
                  <!-- Mega Menu Item -->
                  <li class="has-mega">
@@ -45,10 +47,12 @@
                                  <h4 class="mega-title">Student Resources</h4>
                                  <ul>
                                      <li><a href="<?= BASE_PATH ?>/student-support#forms">Student Forms</a></li>
-                                     <li><a href="<?= BASE_PATH ?>/assets/handbook/international-student-handbook.pdf" target="_blank" rel="noopener">Student Handbook</a></li>
+                                     <li><a href="<?= BASE_PATH ?>/assets/handbook/international-student-handbook.pdf"
+                                             target="_blank" rel="noopener">Student Handbook</a></li>
                                      <li><a href="<?= BASE_PATH ?>/student-support#policies">Policies &amp;
                                              Procedures</a></li>
-                                     <li><a href="<?= BASE_PATH ?>/assets/policies/citp029-fee-and-refund-policy-and-procedure.pdf" target="_blank" rel="noopener">Fees &amp; Refunds</a></li>
+                                     <li><a href="<?= BASE_PATH ?>/assets/policies/citp029-fee-and-refund-policy-and-procedure.pdf"
+                                             target="_blank" rel="noopener">Fees &amp; Refunds</a></li>
 
                                  </ul>
                              </div>
@@ -100,9 +104,11 @@
                      </div>
                  </li>
                  <li>
-                     <a href="<?= BASE_PATH ?>/agents" class="header-link<?= $navClass('agents') ?>"<?= $navAria('agents') ?>>Agents Hub</a>
+                     <a href="<?= BASE_PATH ?>/agents" class="header-link<?= $navClass('agents') ?>"
+                         <?= $navAria('agents') ?>>Agents Hub</a>
                  </li>
-                 <li><a href="<?= BASE_PATH ?>/about" class="header-link<?= $navClass('about') ?>"<?= $navAria('about') ?>>About</a></li>
+                 <li><a href="<?= BASE_PATH ?>/about" class="header-link<?= $navClass('about') ?>"
+                         <?= $navAria('about') ?>>About</a></li>
 
 
              </ul>

@@ -210,7 +210,7 @@ function cc_icon($name) {
                     </div>
                     <div class="fact-item">
                         <span class="fact-label">Fees</span>
-                        <span class="fact-value"><a href="<?= $brochureUrl ?>">Cornell Fees Brochure</a></span>
+                        <span class="fact-value"><a href="<?= BASE_PATH ?>/contact#enquire">Contact us to know more</a></span>
                         <span class="fact-note"><a href="<?= $feePolicyUrl ?>" target="_blank" rel="noopener">Fee and
                                 Refund Policy (CITP029)</a></span>
                     </div>

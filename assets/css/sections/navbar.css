@@ -41,8 +41,9 @@
 }
 
 .header-logo-img {
-  height: 60px;
+  height: 80px;
   width: auto;
+  filter: drop-shadow(0px 0px 10px #ffa200);
 }
 
 /* Desktop Navigation */
@@ -181,12 +182,13 @@
 }
 
 /* CTA in header */
-.header-cta {
+/* Scoped under .header-container so it beats .btn-pill (style.css loads after this file) */
+.header-container .header-cta {
   display: none;
 }
 
 @media (min-width: 1024px) {
-  .header-cta {
+  .header-container .header-cta {
     display: inline-flex;
   }
 }
@@ -196,27 +198,51 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 5px;
-  width: 32px;
-  height: 32px;
-  background: none;
+  width: 44px;
+  height: 44px;
+  background: var(--color-accent);
   border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(255, 162, 0, 0.45);
   cursor: pointer;
   z-index: 10;
-  padding: 4px;
+  padding: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.header-toggle:hover,
+.header-toggle:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 162, 0, 0.6);
+}
+
+.header-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.header-toggle.active {
+  background: var(--color-primary);
+  box-shadow: 0 4px 14px rgba(11, 29, 54, 0.35);
 }
 
 .header-toggle span {
   display: block;
   width: 22px;
-  height: 2px;
+  height: 2.5px;
   background: var(--color-primary);
   border-radius: 2px;
   transition: all 0.3s ease;
 }
 
+.header-toggle.active span {
+  background: #fff;
+}
+
 .header-toggle.active span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(7.5px) rotate(45deg);
 }
 
 .header-toggle.active span:nth-child(2) {
@@ -224,7 +250,7 @@
 }
 
 .header-toggle.active span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-7.5px) rotate(-45deg);
 }
 
 @media (min-width: 1024px) {
@@ -333,30 +359,4 @@
 .btn-pill-light:hover {
   transform: translateY(-2px);
   background: #fff;
-}
-
-/* Mobile Toggle */
-.header-toggle {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 4px;
-}
-
-.header-toggle span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--color-primary);
-  border-radius: 2px;
-  transition: 0.25s ease;
-}
-
-@media (min-width: 900px) {
-  .header-toggle {
-    display: none;
-  }
 }
