@@ -132,7 +132,9 @@
         }
       }
     });
-    var videoTiles = grid.querySelectorAll('.bento-item[data-type="video"]');
+    var videoTiles = (grid.closest(".campus-section") || grid).querySelectorAll(
+      '.bento-item[data-type="video"]',
+    );
     var canHover = window.matchMedia("(hover: hover)").matches;
     var reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -140,20 +142,48 @@
 
     videoTiles.forEach(function (tile) {
       var v = tile.querySelector("video");
-      if (!v || reduceMotion) return;
+      var withSound = tile.hasAttribute("data-sound");
+      if (!v || (reduceMotion && !withSound)) return;
 
       function play() {
+        tile.classList.add("is-playing");
+        if (withSound && canHover) {
+          // Try with sound first. Browsers block unmuted playback until the
+          // visitor has clicked/tapped/pressed a key on the page once; in that
+          // case fall back to muted so the video still plays.
+          v.muted = false;
+          var ps = v.play();
+          if (ps && ps.catch) {
+            ps.catch(function () {
+              if (!tile.classList.contains("is-playing")) return;
+              v.muted = true;
+              var pm = v.play();
+              if (pm && pm.catch) pm.catch(function () {});
+            });
+          }
+          return;
+        }
         var p = v.play();
         if (p && p.catch) p.catch(function () {});
-        tile.classList.add("is-playing");
       }
       function stop() {
         v.pause();
         v.currentTime = 0;
+        if (withSound) v.muted = true;
         tile.classList.remove("is-playing");
       }
 
       if (canHover) {
+        if (withSound) {
+          // first click on a muted tile turns the sound on
+          tile.addEventListener("click", function () {
+            if (tile.classList.contains("is-playing") && v.muted) {
+              v.muted = false;
+              var p = v.play();
+              if (p && p.catch) p.catch(function () {});
+            }
+          });
+        }
         tile.addEventListener("mouseenter", play);
         tile.addEventListener("mouseleave", stop);
       } else {

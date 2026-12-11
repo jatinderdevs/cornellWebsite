@@ -283,19 +283,6 @@ foreach ($courses as $key => $course) {
                     </span>
                 </button>
 
-                <!-- 2 · Instagram Reel (tall) -->
-                <div class="bento-item bento-tall" data-type="video">
-                    <img src="<?= BASE_PATH ?>/assets/images/videos/paintthumb.PNG"
-                        alt="Two students painting a wall in a painting and decorating class" loading="lazy" />
-                    <video class="bento-video" src="<?= BASE_PATH ?>/assets/images/videos/painting.mp4" muted loop
-                        playsinline preload="metadata"></video>
-                    <span class="bento-play" aria-hidden="true"></span>
-                    <span class="bento-overlay">
-                        <span class="bento-badge">Melbourne · Reel</span>
-                        <span class="bento-caption">A day in the classroom</span>
-                    </span>
-                </div>
-
                 <!-- 3 · Image -->
                 <button type="button" class="bento-item" data-type="image"
                     data-full="<?= BASE_PATH ?>/assets/images/campus/class.jpg">
@@ -307,17 +294,7 @@ foreach ($courses as $key => $course) {
                     </span>
                 </button>
 
-                <!-- 4 · Image -->
-                <button type="button" class="bento-item" data-type="image"
-                    data-full="<?= BASE_PATH ?>/assets/images/campus/class.jpg">
-                    <img src="<?= BASE_PATH ?>/assets/images/campus/class.jpg"
-                        alt="Students working in a carpentry workshop" loading="lazy" />
-                    <span class="bento-overlay">
-                        <span class="bento-badge">Melbourne</span>
-                        <span class="bento-caption">Carpentry workshop</span>
-                    </span>
-                </button>
-                <!-- 6 · Instagram Reel (tall) -->
+                <!-- 6 · Instagram Reel (tall) — placed before tile 4 so the grid has no gaps -->
                 <div class="bento-item bento-tall" data-type="video">
                     <img src="<?= BASE_PATH ?>/assets/images/videos/carthumb.PNG"
                         alt="Students building a timber frame in a carpentry class" loading="lazy" />
@@ -329,6 +306,17 @@ foreach ($courses as $key => $course) {
                         <span class="bento-caption">A day in the classroom</span>
                     </span>
                 </div>
+
+                <!-- 4 · Image -->
+                <button type="button" class="bento-item" data-type="image"
+                    data-full="<?= BASE_PATH ?>/assets/images/campus/class.jpg">
+                    <img src="<?= BASE_PATH ?>/assets/images/campus/class.jpg"
+                        alt="Students working in a carpentry workshop" loading="lazy" />
+                    <span class="bento-overlay">
+                        <span class="bento-badge">Melbourne</span>
+                        <span class="bento-caption">classroom</span>
+                    </span>
+                </button>
                 <!-- 5 · Wide image -->
                 <button type="button" class="bento-item bento-wide" data-type="image"
                     data-full="<?= BASE_PATH ?>/assets/images/campus/practical1.jpg">
@@ -354,16 +342,29 @@ foreach ($courses as $key => $course) {
                     </a>
                 </div>
 
-                <!-- 9 · Image -->
-                <div class="bento-item bento-tall" data-type="video">
-                    <img src="<?= BASE_PATH ?>/assets/images/general/thumb.png"
-                        alt="Student sanding a plasterboard wall in a painting and decorating class" loading="lazy" />
-                    <video class="bento-video" src="<?= BASE_PATH ?>/assets/images/videos/carpentry.mp4" muted loop
+            </div>
+
+            <!-- Student testimonial videos (landscape 16:9, play with sound on hover) -->
+            <div class="testimonial-videos">
+                <div class="bento-item bento-testimonial" data-type="video" data-sound role="group"
+                    aria-label="Student testimonial video">
+                    <video class="bento-video"
+                        src="<?= BASE_PATH ?>/assets/images/videos/testimonial-video_one.mp4#t=0.8" muted loop
                         playsinline preload="metadata"></video>
                     <span class="bento-play" aria-hidden="true"></span>
                     <span class="bento-overlay">
-                        <span class="bento-badge">Melbourne · Reel</span>
-                        <span class="bento-caption">A day in the classroom</span>
+                        <span class="bento-badge">Testimonial</span>
+                        <span class="bento-caption">Hear from our students</span>
+                    </span>
+                </div>
+                <div class="bento-item bento-testimonial" data-type="video" data-sound role="group"
+                    aria-label="Student testimonial video">
+                    <video class="bento-video" src="<?= BASE_PATH ?>/assets/images/videos/testimonial%20video.mp4#t=0.5"
+                        muted loop playsinline preload="metadata"></video>
+                    <span class="bento-play" aria-hidden="true"></span>
+                    <span class="bento-overlay">
+                        <span class="bento-badge">Testimonial</span>
+                        <span class="bento-caption">Hear from our students</span>
                     </span>
                 </div>
             </div>
